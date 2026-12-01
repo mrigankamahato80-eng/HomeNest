@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeNest — Residential Property Marketplace</title>
+  <meta name="description" content="Verified residential property marketplace to post, publish, and discover houses, apartments, flats, villas, and townhouses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    h1, h2, .font-display { font-family: 'Fraunces', Georgia, serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-stone-50 text-zinc-900 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-stone-50/95 backdrop-blur-xs border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <button type="button" onclick="setView('browse')" class="font-display text-xl font-semibold tracking-tight text-zinc-900 whitespace-nowrap shrink-0">
+        HomeNest
+      </button>
+
+      <nav class="flex items-center gap-6 text-sm font-medium">
+        <button type="button" id="nav-browse" onclick="setView('browse')" class="py-1 whitespace-nowrap shrink-0 border-b-2 border-emerald-900 text-zinc-900">Browse</button>
+        <button type="button" id="nav-saved" onclick="setView('saved')" class="py-1 whitespace-nowrap shrink-0 border-b-2 border-transparent text-zinc-600 hover:text-zinc-900">Saved</button>
+        <button type="button" id="nav-mine" onclick="setView('mine')" class="py-1 whitespace-nowrap shrink-0 border-b-2 border-transparent text-zinc-600 hover:text-zinc-900">My Listings</button>
+      </nav>
+
+      <button type="button" onclick="openPublishModal()" class="px-4 py-2 rounded-lg bg-emerald-900 text-white text-xs sm:text-sm font-medium hover:bg-emerald-800 whitespace-nowrap shrink-0 transition-colors">
+        + Post Property
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+
+    <!-- Browse View -->
+    <div id="view-browse" class="space-y-10">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-7 bg-white border border-stone-200 rounded-xl p-7 sm:p-10 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-medium text-zinc-500">Direct Residential Marketplace · Houses, Apartments & Flats</p>
+            <h1 class="mt-3 text-3xl sm:text-5xl font-semibold text-zinc-900 tracking-tight leading-[1.12]">
+              Post and discover verified residential homes.
+            </h1>
+            <p class="mt-4 text-base text-zinc-600 leading-relaxed max-w-xl">
+              List houses, apartments, flats, townhouses, and villas directly with transparent pricing and direct contact at <a href="tel:9681071641" class="font-semibold text-emerald-900 hover:underline tabular-nums">9681071641</a>.
+            </p>
+          </div>
+
+          <div class="mt-8 space-y-3">
+            <input id="search-input" type="search" oninput="render()" placeholder="Search city, neighborhood, flat, or house..." class="w-full h-12 px-4 rounded-lg border border-stone-300 bg-stone-50/70 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-900 focus:bg-white" />
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex items-center gap-1 p-1 bg-stone-100 rounded-lg">
+                <button type="button" onclick="setMode('all')" id="mode-all" class="px-3.5 py-1.5 text-xs font-medium rounded-md bg-white text-zinc-900 shadow-xs">All Modes</button>
+                <button type="button" onclick="setMode('rent')" id="mode-rent" class="px-3.5 py-1.5 text-xs font-medium rounded-md text-zinc-600 hover:text-zinc-900">For Rent</button>
+                <button type="button" onclick="setMode('sale')" id="mode-sale" class="px-3.5 py-1.5 text-xs font-medium rounded-md text-zinc-600 hover:text-zinc-900">For Sale</button>
+              </div>
+              <button type="button" onclick="openPublishModal()" class="px-4 py-2.5 rounded-lg bg-emerald-900 text-white text-xs sm:text-sm font-medium hover:bg-emerald-800 whitespace-nowrap transition-colors">
+                Publish Your Home
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-emerald-950 text-stone-100 rounded-xl p-7 sm:p-10 flex flex-col justify-between">
+          <div>
+            <p class="text-xs text-emerald-200 font-medium">Direct Marketplace Desk</p>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-semibold text-white">Ready to list or tour a residence?</h2>
+            <p class="mt-3 text-sm text-stone-300 leading-relaxed">
+              Publish your house, apartment, or flat in seconds, or reach our property desk directly by phone.
+            </p>
+          </div>
+          <div class="mt-8 pt-6 border-t border-emerald-800/70 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs text-emerald-200">Contact Number</p>
+              <a href="tel:9681071641" class="mt-1 inline-block text-2xl font-semibold text-white hover:underline tabular-nums">9681071641</a>
+            </div>
+            <a href="tel:9681071641" class="px-4 py-2.5 rounded-lg bg-white text-emerald-950 text-xs font-semibold hover:bg-stone-100 whitespace-nowrap transition-colors">
+              Call Now
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Column Summary Strip -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-stone-200 rounded-xl p-5">
+          <p class="text-xs text-zinc-500">Published Residences</p>
+          <p id="stat-total" class="mt-1.5 text-2xl font-semibold text-zinc-900 tabular-nums">0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-5">
+          <p class="text-xs text-zinc-500">Houses & Townhomes</p>
+          <p id="stat-houses" class="mt-1.5 text-2xl font-semibold text-zinc-900 tabular-nums">0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-5">
+          <p class="text-xs text-zinc-500">Apartments & Flats</p>
+          <p id="stat-flats" class="mt-1.5 text-2xl font-semibold text-zinc-900 tabular-nums">0</p>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-xl p-5">
+          <p class="text-xs text-zinc-500">Direct Contact</p>
+          <a href="tel:9681071641" class="mt-1.5 inline-block text-lg font-semibold text-emerald-900 hover:underline tabular-nums">9681071641</a>
+        </div>
+      </section>
+
+      <!-- Filter Bar & Grid -->
+      <section class="space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+          <div id="type-tabs" class="flex items-center gap-1.5 p-1 bg-stone-200/70 rounded-lg overflow-x-auto"></div>
+          <div class="flex items-center gap-3 shrink-0">
+            <select id="beds-filter" onchange="render()" class="h-9 px-3 rounded-lg border border-stone-300 bg-white text-xs font-medium text-zinc-700">
+              <option value="any">Any Bedrooms</option>
+              <option value="1">1+ Beds</option>
+              <option value="2">2+ Beds</option>
+              <option value="3">3+ Beds</option>
+              <option value="4">4+ Beds</option>
+            </select>
+            <select id="sort-filter" onchange="render()" class="h-9 px-3 rounded-lg border border-stone-300 bg-white text-xs font-medium text-zinc-700">
+              <option value="newest">Newest Published</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </section>
+    </div>
+
+    <!-- Saved View -->
+    <div id="view-saved" class="hidden space-y-6">
+      <div class="border-b border-stone-200 pb-5">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-zinc-900">Saved Properties</h2>
+        <p class="mt-1 text-sm text-zinc-600">Residences bookmarked in this browser.</p>
+      </div>
+      <div id="saved-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+
+    <!-- My Listings View -->
+    <div id="view-mine" class="hidden space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 pb-5">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-zinc-900">My Listings</h2>
+          <p class="mt-1 text-sm text-zinc-600">Manage published and draft properties.</p>
+        </div>
+        <button type="button" onclick="openPublishModal()" class="px-4 py-2.5 rounded-lg bg-emerald-900 text-white text-sm font-medium hover:bg-emerald-800">
+          + Post Property
+        </button>
+      </div>
+      <div id="mine-list" class="space-y-4"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-display text-sm font-semibold text-zinc-900">HomeNest</span>
+        <span>Verified residential property marketplace</span>
+        <span>·</span>
+        <a href="tel:9681071641" class="font-medium text-emerald-900 hover:underline tabular-nums">9681071641</a>
+      </div>
+      <div class="flex items-center gap-6">
+        <button type="button" onclick="setView('browse')" class="hover:text-zinc-900">Browse</button>
+        <button type="button" onclick="openPublishModal()" class="hover:text-zinc-900">Post Property</button>
+        <button type="button" onclick="setView('mine')" class="hover:text-zinc-900">Manage Listings</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Publish Modal -->
+  <div id="publish-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-stone-200 rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-xl">
+      <div class="sticky top-0 bg-white border-b border-stone-200 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-semibold text-zinc-900">Post a Residential Property</h2>
+          <p class="text-xs text-zinc-500 mt-0.5">Houses, apartments, flats, townhouses, and villas · Contact desk: 9681071641</p>
+        </div>
+        <button type="button" onclick="closePublishModal()" class="px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-medium text-zinc-600 hover:text-zinc-900">Close</button>
+      </div>
+
+      <form id="publish-form" class="p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Listing Mode</label>
+            <select id="f-mode" class="w-full h-10 px-3 rounded-lg border border-stone-300 bg-white text-sm">
+              <option value="rent">For Rent</option>
+              <option value="sale">For Sale</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Property Type</label>
+            <select id="f-type" class="w-full h-10 px-3 rounded-lg border border-stone-300 bg-white text-sm">
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="flat">Flat</option>
+              <option value="townhouse">Townhouse</option>
+              <option value="villa">Villa</option>
+              <option value="penthouse">Penthouse</option>
+              <option value="studio">Studio</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Property Headline</label>
+          <input id="f-title" required minlength="4" maxlength="120" placeholder="e.g. Sunlit 2-Bedroom Corner Flat" class="w-full h-10 px-3 rounded-lg border border-stone-300 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">City</label>
+            <input id="f-city" required minlength="2" placeholder="e.g. Kolkata, London, Austin" class="w-full h-10 px-3 rounded-lg border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Neighborhood</label>
+            <input id="f-neighborhood" required minlength="2" placeholder="e.g. Salt Lake, Chelsea" class="w-full h-10 px-3 rounded-lg border border-stone-300 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Price</label>
+            <input id="f-price" type="number" required min="1" placeholder="25000" class="w-full h-10 px-3 rounded-lg border border-stone-300 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Currency</label>
+            <select id="f-currency" class="w-full h-10 px-3 rounded-lg border border-stone-300 bg-white text-sm">
+              <option value="INR">INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Bedrooms</label>
+            <input id="f-beds" type="number" min="0" max="20" value="2" class="w-full h-10 px-3 rounded-lg border border-stone-300 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-700 mb-1">Area (sq ft)</label>
+            <input id="f-area" type="number" min="80" value="1250" class="w-full h-10 px-3 rounded-lg border border-stone-300 text-sm tabular-nums" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Upload Property Photo (optional)</label>
+          <input id="f-photo" type="file" accept="image/*" class="block w-full text-xs text-zinc-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border file:border-stone-300 file:bg-white file:text-xs file:font-medium hover:file:bg-stone-50" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Description</label>
+          <textarea id="f-desc" rows="3" required minlength="10" placeholder="Describe natural light, layout, floor level, and amenities..." class="w-full p-3 rounded-lg border border-stone-300 text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-stone-200">
+          <button type="button" onclick="saveProperty('draft')" class="px-4 py-2.5 rounded-lg border border-stone-300 bg-white text-sm font-medium text-zinc-800 hover:bg-stone-50">Save as Draft</button>
+          <button type="button" onclick="saveProperty('published')" class="px-5 py-2.5 rounded-lg bg-emerald-900 text-white text-sm font-medium hover:bg-emerald-800">Publish Property</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="detail-content" class="bg-white border border-stone-200 rounded-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-xl"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'homenest_listings_v1';
+    const SAVED_KEY = 'homenest_saved_v1';
+    const PROPERTY_TYPES = ['all', 'house', 'apartment', 'flat', 'townhouse', 'villa', 'penthouse', 'studio'];
+
+    let currentView = 'browse';
+    let currentMode = 'all';
+    let currentType = 'all';
+    let uploadedDataUrl = '';
+
+    const DEFAULT_LISTINGS = [
+      {
+        id: 'sample_house_1',
+        title: 'Cedar & Limestone Detached Residence',
+        propertyType: 'house',
+        listingMode: 'sale',
+        price: 1480000,
+        currency: 'USD',
+        city: 'Austin',
+        neighborhood: 'Barton Hills',
+        bedrooms: 4,
+        areaSqFt: 3120,
+        description: 'Architect-designed two-story family house featuring double-height glazing, shaded courtyard patio, and landscaped garden.',
+        imageUrl: '',
+        status: 'published',
+        createdAt: Date.now() - 30000
+      },
+      {
+        id: 'sample_apt_1',
+        title: 'Double-Height Park View Apartment',
+        propertyType: 'apartment',
+        listingMode: 'rent',
+        price: 4650,
+        currency: 'USD',
+        city: 'New York',
+        neighborhood: 'Chelsea',
+        bedrooms: 2,
+        areaSqFt: 1480,
+        description: 'Sun-filled contemporary apartment with pale oak herringbone floors, floor-to-ceiling glazing, and skyline views.',
+        imageUrl: '',
+        status: 'published',
+        createdAt: Date.now() - 20000
+      },
+      {
+        id: 'sample_flat_1',
+        title: 'South-Facing Casement Flat',
+        propertyType: 'flat',
+        listingMode: 'rent',
+        price: 38000,
+        currency: 'INR',
+        city: 'Kolkata',
+        neighborhood: 'Salt Lake',
+        bedrooms: 3,
+        areaSqFt: 1420,
+        description: 'Bright corner residential flat with wide balcony, cross-ventilation, dedicated covered parking, and peaceful tree-lined street frontage.',
+        imageUrl: '',
+        status: 'published',
+        createdAt: Date.now() - 10000
+      }
+    ];
+
+    function getListings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : DEFAULT_LISTINGS;
+      } catch { return DEFAULT_LISTINGS; }
+    }
+
+    function setListings(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function getSaved() {
+      try {
+        const raw = localStorage.getItem(SAVED_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch { return new Set(); }
+    }
+
+    function toggleSave(id) {
+      const s = getSaved();
+      if (s.has(id)) s.delete(id); else s.add(id);
+      localStorage.setItem(SAVED_KEY, JSON.stringify([...s]));
+      render();
+    }
+
+    function formatPrice(amount, currency) {
+      try {
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
+      } catch { return currency + ' ' + amount; }
+    }
+
+    function setView(view) {
+      currentView = view;
+      ['browse', 'saved', 'mine'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+        const nav = document.getElementById('nav-' + v);
+        nav.classList.toggle('border-emerald-900', v === view);
+        nav.classList.toggle('text-zinc-900', v === view);
+        nav.classList.toggle('border-transparent', v !== view);
+        nav.classList.toggle('text-zinc-600', v !== view);
+      });
+      render();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      ['all', 'rent', 'sale'].forEach(m => {
+        const btn = document.getElementById('mode-' + m);
+        btn.className = m === mode
+          ? 'px-3.5 py-1.5 text-xs font-medium rounded-md bg-white text-zinc-900 shadow-xs'
+          : 'px-3.5 py-1.5 text-xs font-medium rounded-md text-zinc-600 hover:text-zinc-900';
+      });
+      render();
+    }
+
+    function setType(type) {
+      currentType = type;
+      render();
+    }
+
+    function openPublishModal() {
+      uploadedDataUrl = '';
+      document.getElementById('publish-form').reset();
+      document.getElementById('publish-modal').classList.remove('hidden');
+    }
+
+    function closePublishModal() {
+      document.getElementById('publish-modal').classList.add('hidden');
+    }
+
+    document.getElementById('f-photo').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedDataUrl = String(reader.result || ''); };
+      reader.readAsDataURL(file);
+    });
+
+    function saveProperty(status) {
+      const title = document.getElementById('f-title').value.trim();
+      const city = document.getElementById('f-city').value.trim();
+      const neighborhood = document.getElementById('f-neighborhood').value.trim();
+      const price = Number(document.getElementById('f-price').value);
+      const desc = document.getElementById('f-desc').value.trim();
+      if (title.length < 4 || city.length < 2 || neighborhood.length < 2 || !price || desc.length < 10) {
+        return;
+      }
+      const list = getListings();
+      list.unshift({
+        id: 'prop_' + Date.now(),
+        title,
+        propertyType: document.getElementById('f-type').value,
+        listingMode: document.getElementById('f-mode').value,
+        price,
+        currency: document.getElementById('f-currency').value,
+        city,
+        neighborhood,
+        bedrooms: Number(document.getElementById('f-beds').value) || 0,
+        areaSqFt: Number(document.getElementById('f-area').value) || 1000,
+        description: desc,
+        imageUrl: uploadedDataUrl,
+        status,
+        createdAt: Date.now()
+      });
+      setListings(list);
+      closePublishModal();
+      setView(status === 'published' ? 'browse' : 'mine');
+    }
+
+    function toggleListingStatus(id) {
+      const list = getListings().map(item =>
+        item.id === id ? { ...item, status: item.status === 'published' ? 'draft' : 'published' } : item
+      );
+      setListings(list);
+      render();
+    }
+
+    function deleteListing(id) {
+      setListings(getListings().filter(item => item.id !== id));
+      render();
+    }
+
+    function openDetail(id) {
+      const item = getListings().find(l => l.id === id);
+      if (!item) return;
+      const mediaHtml = item.imageUrl
+        ? `<img src="${item.imageUrl}" alt="${item.title}" class="w-full h-64 object-cover rounded-lg border border-stone-200" />`
+        : `<div class="w-full h-56 rounded-lg bg-gradient-to-br from-stone-200 to-stone-100 border border-stone-200 flex items-center justify-center text-zinc-500 text-sm font-medium capitalize">${item.propertyType} Residence</div>`;
+
+      document.getElementById('detail-content').innerHTML = `
+        <div class="p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-stone-200 pb-4">
+            <span class="text-xs text-zinc-500 capitalize font-medium">${item.listingMode === 'sale' ? 'For Sale' : 'For Rent'} · ${item.propertyType}</span>
+            <button type="button" onclick="document.getElementById('detail-modal').classList.add('hidden')" class="px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-medium text-zinc-600 hover:text-zinc-900">Close</button>
+          </div>
+          ${mediaHtml}
+          <div>
+            <h2 class="text-2xl font-semibold text-zinc-900">${item.title}</h2>
+            <p class="text-sm text-zinc-600 mt-1">${item.neighborhood}, ${item.city}</p>
+          </div>
+          <div class="grid grid-cols-3 gap-4 py-3 border-y border-stone-200 text-sm">
+            <div><span class="block text-xs text-zinc-500">Price</span><strong class="tabular-nums">${formatPrice(item.price, item.currency)}${item.listingMode === 'rent' ? ' / mo' : ''}</strong></div>
+            <div><span class="block text-xs text-zinc-500">Bedrooms</span><strong class="tabular-nums">${item.bedrooms === 0 ? 'Studio' : item.bedrooms}</strong></div>
+            <div><span class="block text-xs text-zinc-500">Area</span><strong class="tabular-nums">${item.areaSqFt.toLocaleString()} sq ft</strong></div>
+          </div>
+          <p class="text-sm text-zinc-700 leading-relaxed">${item.description}</p>
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs text-zinc-500">Direct Contact Phone</p>
+              <p class="text-lg font-semibold text-zinc-900 tabular-nums">9681071641</p>
+            </div>
+            <a href="tel:9681071641" class="px-4 py-2.5 rounded-lg bg-emerald-900 text-white text-xs font-medium hover:bg-emerald-800">Call 9681071641</a>
+          </div>
+        </div>`;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function cardHtml(item, savedSet) {
+      const isSaved = savedSet.has(item.id);
+      const media = item.imageUrl
+        ? `<img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover" />`
+        : `<div class="w-full h-full bg-gradient-to-br from-stone-200 via-stone-100 to-stone-200 flex items-center justify-center text-xs font-medium text-zinc-500 capitalize">${item.propertyType}</div>`;
+      return `
+        <article class="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+          <div class="relative aspect-[4/3] bg-stone-100 cursor-pointer" onclick="openDetail('${item.id}')">
+            ${media}
+            <button type="button" onclick="event.stopPropagation(); toggleSave('${item.id}')" class="absolute top-3 right-3 px-3 py-1.5 rounded-lg text-xs font-medium border ${isSaved ? 'bg-emerald-900 text-white border-emerald-900' : 'bg-white text-zinc-700 border-stone-200'}">
+              ${isSaved ? 'Saved' : 'Save'}
+            </button>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between cursor-pointer" onclick="openDetail('${item.id}')">
+            <div>
+              <p class="text-xs text-zinc-500 font-medium capitalize">${item.listingMode === 'sale' ? 'For Sale' : 'For Rent'} · ${item.propertyType}</p>
+              <h3 class="mt-1.5 text-base font-semibold text-zinc-900 truncate">${item.title}</h3>
+              <p class="mt-0.5 text-sm text-zinc-500 truncate">${item.neighborhood}, ${item.city}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-100 flex items-baseline justify-between gap-2">
+              <span class="text-base font-semibold text-zinc-900 tabular-nums">${formatPrice(item.price, item.currency)}${item.listingMode === 'rent' ? ' / mo' : ''}</span>
+              <span class="text-xs text-zinc-500 tabular-nums">${item.bedrooms === 0 ? 'Studio' : item.bedrooms + ' Beds'} · ${item.areaSqFt.toLocaleString()} sq ft</span>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function render() {
+      const all = getListings();
+      const published = all.filter(l => l.status === 'published');
+      const savedSet = getSaved();
+
+      document.getElementById('stat-total').textContent = published.length;
+      document.getElementById('stat-houses').textContent = published.filter(l => ['house', 'villa', 'townhouse'].includes(l.propertyType)).length;
+      document.getElementById('stat-flats').textContent = published.filter(l => ['apartment', 'flat', 'penthouse', 'studio'].includes(l.propertyType)).length;
+
+      document.getElementById('type-tabs').innerHTML = PROPERTY_TYPES.map(t => `
+        <button type="button" onclick="setType('${t}')" class="px-3 py-1.5 text-xs font-medium rounded-md capitalize whitespace-nowrap ${currentType === t ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'}">
+          ${t === 'all' ? 'All Types' : t}
+        </button>`).join('');
+
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const minBedsVal = document.getElementById('beds-filter').value;
+      const sortVal = document.getElementById('sort-filter').value;
+
+      let filtered = published.filter(item => {
+        if (currentMode !== 'all' && item.listingMode !== currentMode) return false;
+        if (currentType !== 'all' && item.propertyType !== currentType) return false;
+        if (minBedsVal !== 'any' && item.bedrooms < Number(minBedsVal)) return false;
+        if (q && !(item.title + ' ' + item.city + ' ' + item.neighborhood + ' ' + item.propertyType).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sortVal === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      else if (sortVal === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      else filtered.sort((a, b) => b.createdAt - a.createdAt);
+
+      document.getElementById('catalog-grid').innerHTML = filtered.length
+        ? filtered.map(item => cardHtml(item, savedSet)).join('')
+        : '<div class="col-span-full bg-white border border-stone-200 rounded-xl p-10 text-center text-sm text-zinc-600">No properties match your filters.</div>';
+
+      const savedItems = published.filter(l => savedSet.has(l.id));
+      document.getElementById('saved-grid').innerHTML = savedItems.length
+        ? savedItems.map(item => cardHtml(item, savedSet)).join('')
+        : '<div class="col-span-full bg-white border border-stone-200 rounded-xl p-10 text-center text-sm text-zinc-600">No saved properties yet.</div>';
+
+      document.getElementById('mine-list').innerHTML = all.map(item => `
+        <div class="bg-white border border-stone-200 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold ${item.status === 'published' ? 'text-emerald-900' : 'text-amber-800'} capitalize">${item.status} · ${item.propertyType}</p>
+            <h3 class="text-base font-semibold text-zinc-900 mt-0.5">${item.title}</h3>
+            <p class="text-xs text-zinc-500 mt-0.5">${item.neighborhood}, ${item.city} · ${formatPrice(item.price, item.currency)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleListingStatus('${item.id}')" class="px-3.5 py-2 rounded-lg text-xs font-medium ${item.status === 'published' ? 'border border-stone-300 text-zinc-800' : 'bg-emerald-900 text-white'}">
+              ${item.status === 'published' ? 'Unpublish' : 'Publish'}
+            </button>
+            <button type="button" onclick="deleteListing('${item.id}')" class="px-3 py-2 rounded-lg border border-stone-200 text-xs text-red-700 hover:bg-red-50">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
